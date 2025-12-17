@@ -1,0 +1,77 @@
+# ----------------------------------------------------------------------
+# GERAL / SISTEMA OPERACIONAL
+# ----------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+*.log
+tmp/
+
+# ----------------------------------------------------------------------
+# IDEs (VS Code, IntelliJ, Eclipse, NetBeans)
+# ----------------------------------------------------------------------
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.classpath
+.project
+.settings/
+.springBeans
+sts/
+
+# ----------------------------------------------------------------------
+# DOCKER & AMBIENTE
+# ----------------------------------------------------------------------
+.env
+.env.local
+.env.*.local
+
+# Overrides locais do docker compose
+docker-compose.override.yml
+
+# ----------------------------------------------------------------------
+# BACKEND (Java / Maven / Spring Boot)
+# ----------------------------------------------------------------------
+# Build output
+backend/target/
+
+# Logs do servidor
+backend/logs/
+
+# Arquivos compilados
+*.class
+
+# Empacotamento
+*.jar
+*.war
+*.ear
+*.nar
+
+# Maven Wrapper (Mantenha o wrapper, ignore apenas o jar se desejar, 
+# mas geralmente comita-se o wrapper.jar para CI/CD funcionar sem instalar maven)
+# !backend/.mvn/wrapper/maven-wrapper.jar
+
+# ----------------------------------------------------------------------
+# FRONTEND (Angular / Node.js)
+# ----------------------------------------------------------------------
+# Dependências (O MAIS IMPORTANTE)
+node_modules/
+
+# Angular Build Output
+frontend/dist/
+frontend/tmp/
+frontend/out-tsc/
+
+# Angular Cache
+frontend/.angular/
+
+# Testes e Coverage
+frontend/coverage/
+
+# Logs npm
+npm-debug.log
+yarn-error.log
+
+# Arquivos de editor específicos do frontend
+frontend/.editorconfig
