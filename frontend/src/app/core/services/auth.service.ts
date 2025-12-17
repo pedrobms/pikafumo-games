@@ -1,8 +1,8 @@
-import { Injectable, signal } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { environment } from '../../../environments/environment';
-import { tap } from 'rxjs/operators';
-import { Router } from '@angular/router';
+import {Injectable, signal} from '@angular/core';
+import {HttpClient} from '@angular/common/http';
+import {environment} from '../../../environments/environment';
+import {tap} from 'rxjs/operators';
+import {Router} from '@angular/router';
 
 interface AuthResponse {
   token: string;
@@ -19,7 +19,8 @@ export class AuthService {
   // Signals para gerenciamento de estado reativo simples
   currentUser = signal<AuthResponse | null>(this.getUserFromStorage());
 
-  constructor(private http: HttpClient, private router: Router) {}
+  constructor(private http: HttpClient, private router: Router) {
+  }
 
   login(credentials: any) {
     return this.http.post<AuthResponse>(`${this.apiUrl}/login`, credentials).pipe(
@@ -40,6 +41,10 @@ export class AuthService {
   getToken(): string | null {
     const user = this.getUserFromStorage();
     return user ? user.token : null;
+  }
+
+  isLoggedIn(): boolean {
+    return this.currentUser() !== null;
   }
 
   private handleAuthSuccess(response: AuthResponse) {

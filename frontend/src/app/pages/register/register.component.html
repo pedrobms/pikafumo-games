@@ -10,7 +10,6 @@
     <mat-card-content>
       <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="flex flex-col gap-3">
 
-        <!-- Campo Nome -->
         <mat-form-field appearance="fill" class="w-full">
           <mat-label>Nome de Usuário</mat-label>
           <input matInput formControlName="nome" placeholder="Como quer ser chamado?" autocomplete="off">
@@ -26,7 +25,6 @@
           }
         </mat-form-field>
 
-        <!-- Campo Email -->
         <mat-form-field appearance="fill" class="w-full">
           <mat-label>Email</mat-label>
           <input matInput formControlName="email" type="email" placeholder="exemplo@email.com" autocomplete="off">
@@ -42,7 +40,6 @@
           }
         </mat-form-field>
 
-        <!-- Campo Senha -->
         <mat-form-field appearance="fill" class="w-full">
           <mat-label>Senha</mat-label>
           <input matInput formControlName="senha" type="password" autocomplete="off">
@@ -58,7 +55,6 @@
           }
         </mat-form-field>
 
-        <!-- Botão -->
         <button
           mat-flat-button
           color="primary"

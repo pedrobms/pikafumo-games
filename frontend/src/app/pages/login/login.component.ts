@@ -43,8 +43,7 @@ export class LoginComponent {
       this.authService.login({ email: email!, senha: senha! }).subscribe({
         next: () => {
           this.snackBar.open('Login realizado com sucesso!', 'OK', { duration: 3000 });
-          // Redirecionar para home ou dashboard depois
-          // this.router.navigate(['/']);
+          this.router.navigate(['/home']);
         },
         error: (err) => {
           this.snackBar.open('Erro ao logar. Verifique as credenciais.', 'Fechar', { duration: 3000 });

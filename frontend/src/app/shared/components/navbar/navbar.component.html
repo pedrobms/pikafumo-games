@@ -1,0 +1,17 @@
+<mat-toolbar color="primary" class="shadow-md z-50 relative">
+  <button mat-icon-button routerLink="/home" class="mr-2">
+    <mat-icon>home</mat-icon>
+  </button>
+
+  <span class="font-bold cursor-pointer" routerLink="/home">
+    PikaFumo Games
+  </span>
+
+  <span class="flex-auto"></span>
+
+  <span class="mr-4 text-sm hidden md:inline">Olá, {{ userName }}</span>
+
+  <button mat-icon-button (click)="logout()" title="Sair">
+    <mat-icon>logout</mat-icon>
+  </button>
+</mat-toolbar>
