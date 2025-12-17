@@ -119,7 +119,6 @@ export class DinoComponent implements AfterViewInit, OnDestroy {
     }
   }
 
-  // --- UPDATE ---
   update(delta: number) {
     this.updateDino(delta);
     this.updateObstacles(delta);
@@ -191,7 +190,6 @@ export class DinoComponent implements AfterViewInit, OnDestroy {
     });
   }
 
-  // --- DRAW ---
   draw() {
     this.ctx.clearRect(0, 0, this.canvasWidth, this.canvasHeight);
 

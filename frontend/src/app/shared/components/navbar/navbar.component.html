@@ -16,6 +16,14 @@
     <span class="text-red-500 font-bold">{{ (pontos$ | async) || 0 }} pts</span>
   </div>
 
+  <button *ngIf="isAdmin" mat-button routerLink="/admin/eventos" color="accent" class="mr-2">
+    <mat-icon>admin_panel_settings</mat-icon> ADMIN
+  </button>
+
+  <button mat-button routerLink="/ranking" class="mr-2">
+    <mat-icon>leaderboard</mat-icon> RANKING
+  </button>
+
   <button mat-icon-button (click)="logout()" title="Sair">
     <mat-icon>logout</mat-icon>
   </button>

@@ -1,0 +1,67 @@
+<div class="max-w-3xl mx-auto p-4">
+  <mat-card class="shadow-lg">
+    <mat-card-header class="bg-gray-800 text-white p-4 rounded-t mb-4">
+      <mat-card-title class="flex items-center gap-2">
+        <mat-icon>admin_panel_settings</mat-icon> Criar Evento de Aposta
+      </mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form [formGroup]="eventForm" (ngSubmit)="onSubmit()" class="flex flex-col gap-4">
+
+        <!-- Detalhes do Evento -->
+        <mat-form-field appearance="fill">
+          <mat-label>Título do Evento</mat-label>
+          <input matInput formControlName="titulo" placeholder="Ex: Quem ganha a copa?">
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+          <mat-label>Descrição</mat-label>
+          <textarea matInput formControlName="descricao" rows="2"></textarea>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+          <mat-label>Data de Expiração</mat-label>
+          <input matInput [matDatepicker]="picker" formControlName="dataExpiracao">
+          <mat-hint>MM/DD/YYYY</mat-hint>
+          <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker #picker></mat-datepicker>
+        </mat-form-field>
+
+        <!-- Opções Dinâmicas (FormArray) -->
+        <div class="bg-gray-50 p-4 rounded border border-gray-200">
+          <div class="flex justify-between items-center mb-2">
+            <h3 class="font-bold text-gray-700">Opções de Aposta</h3>
+            <button mat-mini-fab color="primary" type="button" (click)="addOpcao()" title="Adicionar Opção">
+              <mat-icon>add</mat-icon>
+            </button>
+          </div>
+
+          <div formArrayName="opcoes" class="flex flex-col gap-2">
+            <div *ngFor="let op of opcoes.controls; let i=index" [formGroupName]="i" class="flex gap-2 items-center">
+
+              <mat-form-field appearance="fill" class="flex-grow">
+                <mat-label>Opção {{i+1}}</mat-label>
+                <input matInput formControlName="descricao" placeholder="Ex: Brasil">
+              </mat-form-field>
+
+              <mat-form-field appearance="fill" class="w-24">
+                <mat-label>Odd</mat-label>
+                <input matInput type="number" formControlName="oddInicial" step="0.1">
+              </mat-form-field>
+
+              <button mat-icon-button color="warn" type="button" (click)="removeOpcao(i)" [disabled]="opcoes.length <= 2">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <button mat-raised-button color="accent" type="submit" [disabled]="eventForm.invalid" class="py-2 text-lg">
+          PUBLICAR EVENTO
+        </button>
+
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

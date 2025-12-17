@@ -1,6 +1,7 @@
 package br.com.pikafumo.backend.service;
 
 import br.com.pikafumo.backend.dto.ApostaRequest;
+import br.com.pikafumo.backend.dto.CriarEventoRequest;
 import br.com.pikafumo.backend.model.Evento;
 import br.com.pikafumo.backend.model.Opcao;
 import br.com.pikafumo.backend.model.Palpite;
@@ -13,6 +14,7 @@ import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Service
@@ -56,11 +58,56 @@ public class ApostaService {
         palpite.setValorApostado(request.getValor());
         palpite.setOddNoMomento(opcao.getOdd());
 
+        // Recalcular Odds
+        recalcularOdds(opcao.getEvento().getId(), opcao.getId(), request.getValor());
+
         return palpiteRepository.save(palpite);
     }
 
     public List<Palpite> listarMinhasApostas(String email) {
         Usuario usuario = usuarioRepository.findByEmail(email).orElseThrow();
         return palpiteRepository.findByUsuarioId(usuario.getId());
+    }
+
+    @Transactional
+    public Evento criarEvento(CriarEventoRequest request) {
+        Evento evento = new Evento();
+        evento.setTitulo(request.getTitulo());
+        evento.setDescricao(request.getDescricao());
+        evento.setDataExpiracao(request.getDataExpiracao());
+        evento.setStatus("ABERTO");
+
+        Evento salvo = eventoRepository.save(evento);
+
+        // Criar opções
+        for (CriarEventoRequest.OpcaoDTO opDto : request.getOpcoes()) {
+            Opcao opcao = new Opcao();
+            opcao.setDescricao(opDto.getDescricao());
+            // Se não informar odd, define padrão 2.00
+            opcao.setOdd(opDto.getOddInicial() != null ? opDto.getOddInicial() : BigDecimal.valueOf(2.00));
+            opcao.setEvento(salvo);
+            opcaoRepository.save(opcao);
+        }
+        return salvo;
+    }
+
+    private void recalcularOdds(Long eventoId, Long opcaoApostadaId, Integer valorApostado) {
+        Evento evento = eventoRepository.findById(eventoId).orElseThrow();
+
+        // Reduz a odd da opção apostada (teto mínimo 1.01)
+        Opcao opApostada = evento.getOpcoes().stream().filter(o -> o.getId().equals(opcaoApostadaId)).findFirst().get();
+        BigDecimal novaOdd = opApostada.getOdd().multiply(BigDecimal.valueOf(1.0 - (valorApostado / 1000.0)));
+        if (novaOdd.doubleValue() < 1.05) novaOdd = BigDecimal.valueOf(1.05);
+        opApostada.setOdd(BigDecimal.valueOf(Math.round(novaOdd.doubleValue() * 100.0) / 100.0));
+        opcaoRepository.save(opApostada);
+
+        // Aumenta a odd das outras
+        for (Opcao op : evento.getOpcoes()) {
+            if (!op.getId().equals(opcaoApostadaId)) {
+                BigDecimal oddAumentada = op.getOdd().multiply(BigDecimal.valueOf(1.0 + (valorApostado / 2000.0)));
+                op.setOdd(BigDecimal.valueOf(Math.round(oddAumentada.doubleValue() * 100.0) / 100.0));
+                opcaoRepository.save(op);
+            }
+        }
     }
 }

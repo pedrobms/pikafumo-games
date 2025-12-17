@@ -16,9 +16,13 @@ export class NavbarComponent implements OnInit {
   authService = inject(AuthService);
   pontos$ = this.authService.pontos$; // Observable dos pontos
   userName = this.authService.getUserName();
+  isAdmin = false;
 
   ngOnInit() {
     this.authService.updateUserPoints();
+    console.log('User Name:', this.userName);
+    console.log('Is Admin:', this.authService.isAdmin());
+    this.isAdmin = this.authService.isAdmin();
   }
 
   logout() {

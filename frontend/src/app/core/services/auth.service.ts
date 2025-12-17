@@ -8,7 +8,7 @@ import {BehaviorSubject} from 'rxjs';
 interface AuthResponse {
   token: string;
   nome: string;
-  isAdmin: boolean;
+  admin: boolean;
 }
 
 @Injectable({
@@ -53,6 +53,12 @@ export class AuthService {
 
   isLoggedIn(): boolean {
     return this.currentUser() !== null;
+  }
+
+  isAdmin(): boolean {
+    const user = this.currentUser();
+    console.log('isAdmin check:', user);
+    return user ? user.admin : false;
   }
 
   updateUserPoints() {

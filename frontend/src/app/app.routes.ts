@@ -6,6 +6,8 @@ import { DinoComponent } from './games/dino/dino.component';
 import { MainLayoutComponent } from './shared/layouts/main-layout/main-layout.component';
 import {authGuard} from './core/guards/auth-guard';
 import {BettingListComponent} from './pages/betting-list/betting-list.component';
+import {RankingComponent} from './pages/ranking/ranking.component';
+import {AdminEventosComponent} from './pages/admin-eventos/admin-eventos.component';
 
 export const routes: Routes = [
   // Rotas Públicas
@@ -21,6 +23,8 @@ export const routes: Routes = [
       { path: 'apostas', component: BettingListComponent },
       { path: 'home', component: HomeComponent },
       { path: 'game/dino', component: DinoComponent },
+      { path: 'ranking', component: RankingComponent },
+      { path: 'admin/eventos', component: AdminEventosComponent },
       { path: '', redirectTo: 'home', pathMatch: 'full' }
     ]
   },

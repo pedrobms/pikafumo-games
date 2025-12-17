@@ -9,7 +9,7 @@ import {environment} from '../../../environments/environment';
 })
 export class BettingService {
   private http = inject(HttpClient);
-  private authService = inject(AuthService); // Para atualizar saldo após aposta
+  private authService = inject(AuthService);
   private apiUrl = `${environment.apiUrl}/apostas`;
 
   getEventosAbertos() {
