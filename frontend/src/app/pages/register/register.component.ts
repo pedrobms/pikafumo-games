@@ -48,7 +48,7 @@ export class RegisterComponent {
         next: () => {
           this.snackBar.open('Conta criada com sucesso! Faça login.', 'OK', {
             duration: 4000,
-            panelClass: ['bg-green-600', 'text-white'] // Estilo opcional se quiser customizar
+            panelClass: ['bg-green-600', 'text-white']
           });
           this.router.navigate(['/login']);
         },
