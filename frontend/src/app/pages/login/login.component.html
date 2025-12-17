@@ -1,0 +1,51 @@
+<div class="flex min-h-screen items-center justify-center bg-gray-100 p-4">
+  <mat-card class="w-full max-w-md p-6 shadow-xl">
+    <mat-card-header class="mb-6 justify-center text-center">
+      <mat-card-title class="text-2xl font-bold text-gray-800">PikaFumo Games</mat-card-title>
+      <mat-card-subtitle>Entre para jogar e salvar sua pontuação</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="flex flex-col gap-4">
+
+        <mat-form-field appearance="fill" class="w-full">
+          <mat-label>Email</mat-label>
+          <input matInput formControlName="email" type="email" placeholder="exemplo@email.com" autocomplete="current-email">
+          @if (loginForm.get('email')?.hasError('required')) {
+            <mat-error>
+              Digite um email válido
+            </mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="w-full">
+          <mat-label>Senha</mat-label>
+          <input matInput formControlName="senha" type="password" autocomplete="current-password">
+          @if (loginForm.get('senha')?.hasError('required')) {
+            <mat-error>
+              Senha é obrigatória
+            </mat-error>
+          }
+        </mat-form-field>
+
+        <button
+          mat-flat-button
+          color="primary"
+          type="submit"
+          class="w-full py-6 text-lg"
+          [disabled]="loginForm.invalid">
+          ENTRAR
+        </button>
+      </form>
+    </mat-card-content>
+
+    <mat-card-footer class="mt-4 pb-4 text-center">
+      <p class="text-gray-600">
+        Não tem conta?
+        <a routerLink="/register" class="text-blue-600 font-semibold hover:underline cursor-pointer">
+          Registre-se
+        </a>
+      </p>
+    </mat-card-footer>
+  </mat-card>
+</div>
