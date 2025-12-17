@@ -22,8 +22,7 @@ import {AuthService} from '../../core/services/auth.service';
     MatSnackBarModule,
     RouterLink
   ],
-  templateUrl: './login.component.html',
-  styleUrl: './login.component.scss'
+  templateUrl: './login.component.html'
 })
 export class LoginComponent {
   private fb = inject(FormBuilder);
@@ -43,7 +42,7 @@ export class LoginComponent {
       this.authService.login({ email: email!, senha: senha! }).subscribe({
         next: () => {
           this.snackBar.open('Login realizado com sucesso!', 'OK', { duration: 3000 });
-          this.router.navigate(['/home']);
+          this.router.navigate(['/']);
         },
         error: (err) => {
           this.snackBar.open('Erro ao logar. Verifique as credenciais.', 'Fechar', { duration: 3000 });

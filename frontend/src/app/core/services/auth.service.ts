@@ -1,8 +1,9 @@
-import {Injectable, signal} from '@angular/core';
+import {inject, Injectable, signal} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
 import {environment} from '../../../environments/environment';
 import {tap} from 'rxjs/operators';
 import {Router} from '@angular/router';
+import {BehaviorSubject} from 'rxjs';
 
 interface AuthResponse {
   token: string;
@@ -15,16 +16,22 @@ interface AuthResponse {
 })
 export class AuthService {
   private apiUrl = `${environment.apiUrl}/auth`;
+  private http = inject(HttpClient);
+  private router = inject(Router);
+
+  // Estado reativo dos pontos
+  private pontosSubject = new BehaviorSubject<number>(0);
+  pontos$ = this.pontosSubject.asObservable();
 
   // Signals para gerenciamento de estado reativo simples
   currentUser = signal<AuthResponse | null>(this.getUserFromStorage());
 
-  constructor(private http: HttpClient, private router: Router) {
-  }
-
-  login(credentials: any) {
-    return this.http.post<AuthResponse>(`${this.apiUrl}/login`, credentials).pipe(
-      tap(response => this.handleAuthSuccess(response))
+  login(credentials: { email: string; senha: string }) {
+    return this.http.post<any>(`${this.apiUrl}/login`, credentials).pipe(
+      tap(response => {
+        this.handleAuthSuccess(response);
+        this.updateUserPoints();
+      })
     );
   }
 
@@ -35,6 +42,7 @@ export class AuthService {
   logout() {
     localStorage.removeItem('pikafumo_auth');
     this.currentUser.set(null);
+    this.pontosSubject.next(0);
     this.router.navigate(['/login']);
   }
 
@@ -45,6 +53,20 @@ export class AuthService {
 
   isLoggedIn(): boolean {
     return this.currentUser() !== null;
+  }
+
+  updateUserPoints() {
+    this.http.get<any>(`${this.apiUrl}/me`).subscribe({
+      next: (user) => {
+        this.pontosSubject.next(user.pontos);
+      },
+      error: () => console.error('Erro ao buscar saldo')
+    });
+  }
+
+  getUserName(): string | null {
+    const user = this.getUserFromStorage();
+    return user ? user.nome : null;
   }
 
   private handleAuthSuccess(response: AuthResponse) {

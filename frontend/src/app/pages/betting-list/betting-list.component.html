@@ -1,0 +1,39 @@
+<div class="max-w-4xl mx-auto">
+  <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-2">
+    <mat-icon class="text-green-600">monetization_on</mat-icon> Eventos Disponíveis
+  </h2>
+
+  <div class="grid gap-6">
+    <mat-card *ngFor="let evento of eventos" class="border-l-4 border-l-indigo-500 shadow-md">
+      <mat-card-header>
+        <mat-card-title>{{ evento.titulo }}</mat-card-title>
+        <mat-card-subtitle>Expira em: {{ evento.dataExpiracao | date:'short' }}</mat-card-subtitle>
+      </mat-card-header>
+
+      <mat-card-content class="mt-4">
+        <p class="text-gray-600 mb-4">{{ evento.descricao }}</p>
+
+        <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-2">Opções de Aposta:</h3>
+
+        <div class="flex flex-wrap gap-3">
+          <button
+            mat-stroked-button
+            color="primary"
+            *ngFor="let opcao of evento.opcoes"
+            (click)="abrirAposta(evento, opcao)"
+            class="hover:bg-indigo-50 transition-colors">
+            {{ opcao.descricao }}
+            <span class="ml-2 font-bold bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded text-xs">
+              {{ opcao.odd }}x
+            </span>
+          </button>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <div *ngIf="eventos.length === 0" class="text-center py-10 text-gray-500">
+      <mat-icon class="scale-150 mb-2">sentiment_dissatisfied</mat-icon>
+      <p>Nenhum evento aberto para apostas no momento.</p>
+    </div>
+  </div>
+</div>

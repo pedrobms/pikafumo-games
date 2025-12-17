@@ -22,8 +22,7 @@ import {AuthService} from '../../core/services/auth.service';
     MatSnackBarModule,
     RouterLink
   ],
-  templateUrl: './register.component.html',
-  styleUrl: './register.component.scss'
+  templateUrl: './register.component.html'
 })
 export class RegisterComponent {
   private fb = inject(FormBuilder);

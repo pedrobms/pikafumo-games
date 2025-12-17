@@ -11,6 +11,11 @@
 
   <span class="mr-4 text-sm hidden md:inline">Olá, {{ userName }}</span>
 
+  <div class="hidden md:flex items-center bg-white/20 rounded-full px-3 py-1 mr-4 text-white">
+    <mat-icon class="text-yellow-300 mr-1 text-sm">stars</mat-icon>
+    <span class="text-red-500 font-bold">{{ (pontos$ | async) || 0 }} pts</span>
+  </div>
+
   <button mat-icon-button (click)="logout()" title="Sair">
     <mat-icon>logout</mat-icon>
   </button>

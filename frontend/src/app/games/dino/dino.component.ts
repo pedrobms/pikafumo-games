@@ -22,8 +22,7 @@ enum GameState {
   selector: 'app-dino',
   standalone: true,
   imports: [CommonModule, MatButtonModule, RouterLink, MatSnackBarModule],
-  templateUrl: './dino.component.html',
-  styleUrl: './dino.component.scss'
+  templateUrl: './dino.component.html'
 })
 export class DinoComponent implements AfterViewInit, OnDestroy {
   @ViewChild('gameCanvas') canvasRef!: ElementRef<HTMLCanvasElement>;

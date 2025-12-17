@@ -5,6 +5,7 @@ import { HomeComponent } from './pages/home/home.component';
 import { DinoComponent } from './games/dino/dino.component';
 import { MainLayoutComponent } from './shared/layouts/main-layout/main-layout.component';
 import {authGuard} from './core/guards/auth-guard';
+import {BettingListComponent} from './pages/betting-list/betting-list.component';
 
 export const routes: Routes = [
   // Rotas Públicas
@@ -17,9 +18,9 @@ export const routes: Routes = [
     component: MainLayoutComponent,
     canActivate: [authGuard],
     children: [
+      { path: 'apostas', component: BettingListComponent },
       { path: 'home', component: HomeComponent },
       { path: 'game/dino', component: DinoComponent },
-      // Futuros jogos entram aqui...
       { path: '', redirectTo: 'home', pathMatch: 'full' }
     ]
   },
